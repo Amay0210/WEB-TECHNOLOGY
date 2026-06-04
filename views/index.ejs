@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+```
+<title>Netflix Subscription Dashboard</title>
+
+<link rel="stylesheet" href="/style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+```
+
+</head>
+
+<body>
+
+```
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <h2>NETFLIX</h2>
+
+    <ul>
+
+        <li>
+            <i class="fa-solid fa-house"></i>
+            Dashboard
+        </li>
+
+        <li>
+            <i class="fa-solid fa-users"></i>
+            Subscribers
+        </li>
+
+        <li>
+            <i class="fa-solid fa-film"></i>
+            Plans
+        </li>
+
+        <li>
+            <i class="fa-solid fa-chart-line"></i>
+            Analytics
+        </li>
+
+    </ul>
+
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main-content">
+
+    <!-- TOP BANNER -->
+
+    <div class="top-banner">
+
+        <div class="banner-header">
+
+            <div>
+
+                <h1>Netflix Subscription Dashboard</h1>
+
+                <p>
+                    Manage Netflix subscriptions with ease
+                </p>
+
+            </div>
+
+            <a href="/logout" class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <i class="fa-solid fa-users"></i>
+
+            <h2><%= subscriptions.length %></h2>
+
+            <p>Total Subscribers</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-tv"></i>
+
+            <h2>3</h2>
+
+            <p>Available Plans</p>
+
+        </div>
+
+        <div class="card">
+
+            <i class="fa-solid fa-indian-rupee-sign"></i>
+
+            <h2>Netflix</h2>
+
+            <p>Subscription Manager</p>
+
+        </div>
+
+    </div>
+
+    <!-- TABLE SECTION -->
+
+    <div class="table-section">
+
+        <div class="table-top">
+
+            <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Subscription..."
+            class="search-box">
+
+            <a href="/add" class="add-btn">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Subscription
+
+            </a>
+
+        </div>
+
+        <!-- TABLE -->
+
+        <table>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Plan Name</th>
+                <th>Price</th>
+                <th>Video Quality</th>
+                <th>Screens</th>
+                <th>Status</th>
+                <th>Actions</th>
+
+            </tr>
+
+            <% subscriptions.forEach(subscription => { %>
+
+            <tr>
+
+                <td>
+                    <%= subscription.id %>
+                </td>
+
+                <td>
+                    <%= subscription.plan_name %>
+                </td>
+
+                <td>
+                    ₹<%= subscription.monthly_price %>
+                </td>
+
+                <td>
+                    <%= subscription.video_quality %>
+                </td>
+
+                <td>
+                    <%= subscription.screens_allowed %>
+                </td>
+
+                <td>
+
+                    <% if(subscription.subscription_status === 'Active'){ %>
+
+                        <span class="active-status">
+                            Active
+                        </span>
+
+                    <% } else { %>
+
+                        <span class="expired-status">
+                            Expired
+                        </span>
+
+                    <% } %>
+
+                </td>
+
+                <td>
+
+                    <div class="action-buttons">
+
+                        <a
+                        href="/edit/<%= subscription.id %>"
+                        class="edit-btn">
+
+                            <i class="fa-solid fa-pen"></i>
+
+                        </a>
+
+                        <a
+                        href="/delete/<%= subscription.id %>"
+                        class="delete-btn"
+                        onclick="return confirm('Delete this subscription?')">
+
+                            <i class="fa-solid fa-trash"></i>
+
+                        </a>
+
+                    </div>
+
+                </td>
+
+            </tr>
+
+            <% }) %>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- SEARCH SCRIPT -->
+
+<script>
+
+const searchInput =
+document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function(){
+
+    const filter =
+    searchInput.value.toLowerCase();
+
+    const rows =
+    document.querySelectorAll("table tr");
+
+    rows.forEach((row,index)=>{
+
+        if(index === 0) return;
+
+        const text =
+        row.innerText.toLowerCase();
+
+        row.style.display =
+        text.includes(filter)
+        ? ""
+        : "none";
+
+    });
+
+});
+
+</script>
+```
+
+</body>
+
+</html>
